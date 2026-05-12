@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RealJobTraining™ — Tech Careers Without the BS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:#060a10;color:#d4dce8;overflow-x:hidden;}
+:root{
+  --bg:#060a10;--bg2:#0d1420;--bg3:#111d2e;--bg4:#162030;
+  --border:#1b2d45;--border2:#243850;
+  --accent:#e8630a;--accent2:#f59e0b;--blue:#1d8fe8;--teal:#0fcfb4;--gold:#fbbf24;
+  --text:#d4dce8;--muted:#6b7fa0;--white:#f0f4fa;--r:8px;
+}
+
+/* ── NOISE ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;background:rgba(6,10,16,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);}
+.nav-logo{font-family:'Bebas Neue',cursive;font-size:1.65rem;letter-spacing:.05em;color:var(--white);cursor:pointer;display:flex;align-items:center;gap:.2rem;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center;}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;padding:.2rem 0;border-bottom:2px solid transparent;cursor:pointer;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);border-color:var(--accent);}
+.nav-right{display:flex;align-items:center;gap:.75rem;}
+/* logged-out nav */
+.nav-signin-btn{background:transparent;border:1px solid var(--border2);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.45rem 1.1rem;border-radius:4px;cursor:pointer;transition:all .2s;}
+.nav-signin-btn:hover{border-color:var(--accent);color:var(--accent);}
+.nav-join-btn{background:var(--accent);border:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.48rem 1.2rem;border-radius:4px;cursor:pointer;transition:background .2s;}
+.nav-join-btn:hover{background:#c9540a;}
+/* logged-in nav */
+.nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:1rem;color:#fff;cursor:pointer;border:2px solid transparent;transition:border-color .2s;}
+.nav-avatar:hover{border-color:var(--accent);}
+.nav-user-name{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:600;color:var(--text);cursor:pointer;}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:64px;min-height:100vh;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* ── AUTH MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.auth-modal{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;width:100%;max-width:420px;padding:2.5rem 2rem;position:relative;transform:translateY(20px);transition:transform .25s;}
+.modal-overlay.open .auth-modal{transform:translateY(0);}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1;transition:color .2s;}
+.modal-close:hover{color:var(--white);}
+.modal-logo{font-family:'Bebas Neue',cursive;font-size:1.5rem;color:var(--white);text-align:center;margin-bottom:.25rem;}
+.modal-logo span{color:var(--accent);}
+.modal-tagline{text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:1.75rem;}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;color:var(--white);text-align:center;margin-bottom:1.5rem;}
+/* OAuth buttons */
+.oauth-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.8rem 1rem;border-radius:6px;font-family:'Barlow',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:all .2s;margin-bottom:.75rem;border:1px solid;}
+.oauth-google{background:#fff;color:#1f1f1f;border-color:#dadce0;}
+.oauth-google:hover{box-shadow:0 2px 12px rgba(255,255,255,.15);background:#f8f8f8;}
+.oauth-apple{background:#000;color:#fff;border-color:#333;}
+.oauth-apple:hover{background:#111;box-shadow:0 2px 12px rgba(0,0,0,.4);}
+.oauth-icon{width:20px;height:20px;flex-shrink:0;}
+.auth-divider{display:flex;align-items:center;gap:.75rem;margin:1rem 0;color:var(--muted);font-size:.8rem;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+/* Email form */
+.auth-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:.75rem 1rem;color:var(--white);font-family:'Barlow',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s;margin-bottom:.75rem;}
+.auth-input:focus{border-color:var(--accent);}
+.auth-input::placeholder{color:var(--muted);}
+.auth-submit{width:100%;background:var(--accent);border:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.8rem;border-radius:6px;cursor:pointer;transition:background .2s;}
+.auth-submit:hover{background:#c9540a;}
+.auth-switch{text-align:center;font-size:.82rem;color:var(--muted);margin-top:1rem;}
+.auth-switch a{color:var(--accent);cursor:pointer;text-decoration:none;}
+.auth-switch a:hover{text-decoration:underline;}
+.auth-disclaimer{text-align:center;font-size:.72rem;color:var(--muted);margin-top:1rem;line-height:1.5;}
+
+/* ── HERO ── */
+.hero{position:relative;overflow:hidden;padding:6.5rem 2rem 4.5rem;background:var(--bg);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(29,143,232,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(29,143,232,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%);}
+.hero-glow{position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(232,99,10,.16) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,99,10,.1);border:1px solid rgba(232,99,10,.28);border-radius:100px;padding:.32rem 1rem;font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.1em;color:var(--accent2);margin-bottom:1.6rem;animation:fadeUp .6s ease both;}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-family:'Bebas Neue',cursive;font-size:clamp(3rem,8vw,6.8rem);line-height:.93;letter-spacing:.02em;color:var(--white);animation:fadeUp .6s .1s ease both;}
+.hero h1 em{font-style:normal;-webkit-text-stroke:2px var(--accent);color:transparent;}
+.hero-sub{font-size:1.1rem;font-weight:300;color:var(--muted);max-width:580px;line-height:1.75;margin:1.4rem 0 2.2rem;animation:fadeUp .6s .2s ease both;}
+.hero-sub strong{color:var(--accent2);font-weight:600;}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;animation:fadeUp .6s .3s ease both;}
+.btn-primary{background:var(--accent);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.98rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:none;border-radius:4px;padding:.8rem 2rem;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 20px rgba(232,99,10,.28);}
+.btn-primary:hover{background:#c9540a;transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,99,10,.38);}
+.btn-secondary{background:transparent;color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:.98rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--border2);border-radius:4px;padding:.8rem 2rem;cursor:pointer;transition:border-color .2s,color .2s;}
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue);}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--border);animation:fadeUp .6s .4s ease both;flex-wrap:wrap;}
+.stat-num{font-family:'Bebas Neue',cursive;font-size:2.4rem;color:var(--white);line-height:1;}
+.stat-num span{color:var(--accent);}
+.stat-label{font-size:.75rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem;}
+
+/* ── SHARED ── */
+.section{padding:4.5rem 2rem;max-width:1200px;margin:0 auto;}
+.section-label{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+.section-title{font-family:'Bebas Neue',cursive;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:.03em;color:var(--white);line-height:1;margin-bottom:.9rem;}
+.section-desc{font-size:.97rem;color:var(--muted);max-width:560px;line-height:1.7;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+
+/* ── PATHS ── */
+.paths-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem;margin-top:2.2rem;}
+.path-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem;transition:border-color .25s,transform .25s;cursor:pointer;}
+.path-card:hover{border-color:var(--blue);transform:translateY(-3px);}
+.path-icon{font-size:1.9rem;margin-bottom:.9rem;}
+.path-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.4rem;}
+.path-desc{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:1.1rem;}
+.path-meta{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);padding-top:.9rem;border-top:1px solid var(--border);}
+.path-salary{color:var(--accent2);font-weight:500;}
+
+/* ── COURSE GRID ── */
+.filter-bar{display:flex;gap:.55rem;flex-wrap:wrap;margin:2.2rem 0;}
+.filter-btn{font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.4rem 1rem;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:1.4rem;}
+.course-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer;}
+.course-card:hover{transform:translateY(-4px);border-color:rgba(232,99,10,.4);box-shadow:0 10px 36px rgba(0,0,0,.4);}
+.course-thumb{width:100%;height:155px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative;overflow:hidden;}
+.course-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--bg2));}
+.thumb-cyber{background:linear-gradient(135deg,#091a2e,#0d3460);}
+.thumb-cloud{background:linear-gradient(135deg,#0a1a2e,#0a2e3a);}
+.thumb-net{background:linear-gradient(135deg,#160a2e,#2e0a3a);}
+.thumb-career{background:linear-gradient(135deg,#1a1200,#3a2800);}
+.thumb-linux{background:linear-gradient(135deg,#001a10,#003a20);}
+.course-badge-free{position:absolute;top:.7rem;left:.7rem;z-index:2;font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.1em;padding:.18rem .55rem;border-radius:3px;background:rgba(15,207,180,.15);color:var(--teal);border:1px solid rgba(15,207,180,.3);}
+.course-body{padding:1.15rem 1.15rem .9rem;}
+.course-tag{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem;}
+.course-title{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:.45rem;}
+.course-desc{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:.9rem;}
+.course-meta{display:flex;align-items:center;justify-content:space-between;padding-top:.7rem;border-top:1px solid var(--border);}
+.course-level{display:flex;align-items:center;gap:.35rem;font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);}
+.level-dots{display:flex;gap:3px;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--border);}
+.dot.on-beg{background:var(--teal);}.dot.on-int{background:var(--accent2);}.dot.on-adv{background:var(--accent);}
+.course-footer{padding:.7rem 1.15rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);background:rgba(0,0,0,.12);}
+.course-free-tag{font-family:'DM Mono',monospace;font-size:.75rem;color:var(--teal);}
+.launch-btn{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);border:none;color:#fff;border-radius:4px;padding:.4rem 1.1rem;cursor:pointer;transition:background .2s;}
+.launch-btn:hover{background:#c9540a;}
+
+/* ── COMMUNITY / DISCUSSION ── */
+.community-layout{display:grid;grid-template-columns:260px 1fr 240px;gap:1.5rem;max-width:1200px;margin:0 auto;padding:2rem 2rem 4rem;}
+/* left sidebar */
+.community-sidebar{position:sticky;top:80px;height:fit-content;}
+.sidebar-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1rem;}
+.sidebar-banner{height:60px;background:linear-gradient(135deg,#0d1f3a,#0d2d1a);}
+.sidebar-profile-area{padding:0 1rem 1rem;text-align:center;}
+.sidebar-avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:1.4rem;color:#fff;margin:-30px auto 0;border:3px solid var(--bg2);}
+.sidebar-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;color:var(--white);margin:.6rem 0 .1rem;}
+.sidebar-role{font-size:.78rem;color:var(--muted);}
+.sidebar-stats{display:flex;justify-content:space-around;padding:.9rem 0;border-top:1px solid var(--border);margin-top:.75rem;}
+.sidebar-stat-n{font-family:'Bebas Neue',cursive;font-size:1.2rem;color:var(--white);text-align:center;}
+.sidebar-stat-l{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted);text-align:center;}
+.sidebar-menu{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:.5rem 0;}
+.sidebar-menu-item{display:flex;align-items:center;gap:.65rem;padding:.65rem 1rem;font-size:.88rem;color:var(--muted);cursor:pointer;transition:background .15s,color .15s;}
+.sidebar-menu-item:hover,.sidebar-menu-item.active-topic{background:rgba(232,99,10,.08);color:var(--text);}
+.sidebar-menu-item .mi-icon{font-size:1rem;}
+/* right sidebar */
+.community-right{position:sticky;top:80px;height:fit-content;}
+.trending-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1rem;}
+.trending-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;color:var(--white);margin-bottom:.9rem;letter-spacing:.04em;}
+.trending-item{padding:.55rem 0;border-bottom:1px solid var(--border);font-size:.82rem;}
+.trending-item:last-child{border:none;}
+.trending-tag{color:var(--accent);font-family:'DM Mono',monospace;font-size:.7rem;}
+.trending-text{color:var(--text);margin:.1rem 0;}
+.trending-meta{color:var(--muted);font-size:.7rem;}
+/* feed */
+.feed{display:flex;flex-direction:column;gap:1rem;}
+/* post composer */
+.composer{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1rem;}
+.composer-top{display:flex;gap:.75rem;align-items:flex-start;}
+.composer-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:.95rem;color:#fff;flex-shrink:0;}
+.composer-input{flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:.65rem 1.1rem;color:var(--muted);font-family:'Barlow',sans-serif;font-size:.9rem;outline:none;cursor:pointer;transition:border-color .2s,color .2s;}
+.composer-input:focus,.composer-input.expanded{border-color:var(--accent);color:var(--text);cursor:text;border-radius:8px;}
+.composer-actions{display:flex;gap:.5rem;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);}
+.composer-action-btn{display:flex;align-items:center;gap:.35rem;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;padding:.35rem .6rem;border-radius:4px;transition:background .15s,color .15s;}
+.composer-action-btn:hover{background:rgba(255,255,255,.05);color:var(--text);}
+.composer-submit{margin-left:auto;background:var(--accent);border:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.4rem 1.1rem;border-radius:4px;cursor:pointer;transition:background .2s;opacity:.5;pointer-events:none;}
+.composer-submit.ready{opacity:1;pointer-events:all;}
+.composer-submit:hover{background:#c9540a;}
+.composer-textarea{width:100%;background:transparent;border:none;outline:none;color:var(--text);font-family:'Barlow',sans-serif;font-size:.95rem;resize:none;min-height:80px;margin-top:.5rem;line-height:1.6;}
+/* post card */
+.post-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;transition:border-color .2s;}
+.post-card:hover{border-color:var(--border2);}
+.post-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.85rem;}
+.post-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:.95rem;color:#fff;flex-shrink:0;}
+.post-meta{flex:1;}
+.post-author{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;color:var(--white);cursor:pointer;}
+.post-author:hover{color:var(--accent);}
+.post-role{font-size:.75rem;color:var(--muted);}
+.post-time{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);margin-left:auto;}
+.post-topic-badge{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;padding:.15rem .5rem;border-radius:3px;background:rgba(232,99,10,.12);color:var(--accent);border:1px solid rgba(232,99,10,.2);margin-left:.5rem;}
+.post-body{font-size:.92rem;color:var(--text);line-height:1.7;margin-bottom:.9rem;white-space:pre-line;}
+.post-body a{color:var(--blue);text-decoration:none;}
+.post-footer{display:flex;align-items:center;gap:.25rem;padding-top:.75rem;border-top:1px solid var(--border);}
+.post-action{display:flex;align-items:center;gap:.35rem;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;padding:.35rem .65rem;border-radius:4px;transition:background .15s,color .15s;}
+.post-action:hover{background:rgba(255,255,255,.05);color:var(--text);}
+.post-action.liked{color:var(--accent);}
+.post-action.liked .like-icon{animation:pop .2s ease;}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+.pa-sep{width:1px;height:20px;background:var(--border);margin:0 .1rem;}
+/* comments */
+.comments-section{margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--border);display:none;}
+.comments-section.open{display:block;}
+.comment{display:flex;gap:.6rem;margin-bottom:.75rem;}
+.comment-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:.7rem;color:#fff;flex-shrink:0;}
+.comment-bubble{background:var(--bg3);border-radius:0 8px 8px 8px;padding:.55rem .8rem;flex:1;}
+.comment-author{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.82rem;color:var(--white);}
+.comment-text{font-size:.83rem;color:var(--text);line-height:1.5;margin-top:.15rem;}
+.comment-time{font-family:'DM Mono',monospace;font-size:.63rem;color:var(--muted);margin-top:.25rem;}
+.comment-input-row{display:flex;gap:.6rem;margin-top:.6rem;}
+.comment-input{flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:.5rem .9rem;color:var(--text);font-family:'Barlow',sans-serif;font-size:.83rem;outline:none;transition:border-color .2s;}
+.comment-input:focus{border-color:var(--accent);}
+.comment-send{background:var(--accent);border:none;color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:.9rem;transition:background .2s;flex-shrink:0;}
+.comment-send:hover{background:#c9540a;}
+/* login gate */
+.login-gate{background:var(--bg2);border:1px dashed var(--border2);border-radius:var(--r);padding:2.5rem;text-align:center;}
+.login-gate h3{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:.5rem;}
+.login-gate p{font-size:.88rem;color:var(--muted);margin-bottom:1.25rem;}
+
+/* ── ABOUT PAGE ── */
+.about-hero{padding:4.5rem 2rem 3rem;background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);border-bottom:1px solid var(--border);}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 320px;gap:3.5rem;align-items:start;}
+.about-text p{font-size:.97rem;line-height:1.8;color:var(--muted);margin-bottom:1.1rem;}
+.about-text p strong{color:var(--text);}
+.about-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;position:sticky;top:80px;}
+.about-card-header{background:linear-gradient(135deg,#0d1f3a,#0d2d1a);padding:1.75rem;text-align:center;border-bottom:1px solid var(--border);}
+.about-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:2rem;color:#fff;margin:0 auto .9rem;box-shadow:0 0 0 4px rgba(232,99,10,.18);}
+.about-name{font-family:'Bebas Neue',cursive;font-size:1.5rem;color:var(--white);letter-spacing:.04em;}
+.about-title-role{font-size:.8rem;color:var(--muted);margin-top:.2rem;}
+.clearance-badge{display:inline-flex;align-items:center;gap:.35rem;margin-top:.65rem;background:rgba(232,99,10,.12);border:1px solid rgba(232,99,10,.25);border-radius:100px;padding:.28rem .85rem;font-family:'DM Mono',monospace;font-size:.66rem;color:var(--accent);letter-spacing:.08em;}
+.about-card-body{padding:1.25rem;}
+.about-fact{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border);font-size:.83rem;}
+.about-fact:last-child{border:none;}
+.fact-key{color:var(--muted);}
+.fact-val{color:var(--text);font-weight:500;text-align:right;max-width:58%;}
+.certs-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1.75rem 0;}
+.cert-chip{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:.55rem .8rem;font-family:'DM Mono',monospace;font-size:.7rem;color:var(--text);line-height:1.4;}
+.cert-chip em{display:block;color:var(--muted);font-style:normal;font-size:.62rem;margin-top:.15rem;}
+.timeline{margin:1.75rem 0;}
+.tl-item{display:flex;gap:1.1rem;padding-bottom:1.8rem;position:relative;}
+.tl-item::before{content:'';position:absolute;left:10px;top:22px;bottom:0;width:1px;background:var(--border);}
+.tl-item:last-child::before{display:none;}
+.tl-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--accent);background:var(--bg);flex-shrink:0;margin-top:2px;position:relative;z-index:1;}
+.tl-role{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.97rem;color:var(--white);line-height:1.2;}
+.tl-org{font-size:.8rem;color:var(--accent);margin:.18rem 0;}
+.tl-date{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);}
+.tl-desc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:.45rem;}
+.award-box{background:linear-gradient(135deg,rgba(251,191,36,.06),rgba(232,99,10,.06));border:1px solid rgba(251,191,36,.2);border-radius:var(--r);padding:1.4rem;margin:1.75rem 0;display:flex;gap:1.1rem;align-items:flex-start;}
+.award-icon{font-size:1.9rem;flex-shrink:0;}
+.award-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:var(--gold);margin-bottom:.35rem;}
+.award-desc{font-size:.82rem;color:var(--muted);line-height:1.6;}
+
+/* ── PURPOSE PAGE ── */
+.purpose-hero{padding:5.5rem 2rem 3.5rem;background:var(--bg2);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.purpose-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 10% 50%,rgba(232,99,10,.07) 0%,transparent 70%);}
+.purpose-inner{max-width:780px;margin:0 auto;position:relative;}
+.purpose-hero h1{font-family:'Bebas Neue',cursive;font-size:clamp(2.8rem,7vw,5.8rem);line-height:.93;color:var(--white);margin:1rem 0 1.4rem;}
+.purpose-hero h1 span{color:var(--accent);}
+.purpose-body{padding:3.5rem 2rem;max-width:780px;margin:0 auto;}
+.purpose-body h2{font-family:'Bebas Neue',cursive;font-size:1.9rem;color:var(--white);margin:2.2rem 0 .65rem;letter-spacing:.04em;}
+.purpose-body p{font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:1.1rem;}
+.purpose-body p strong{color:var(--text);}
+.highlight-block{background:var(--bg2);border-left:3px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:1.3rem 1.6rem;margin:1.75rem 0;}
+.highlight-block p{margin:0;font-size:1rem;font-style:italic;color:var(--text);}
+.salary-ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.9rem;margin:1.75rem 0;}
+.ladder-step{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;text-align:center;position:relative;overflow:hidden;}
+.ladder-step::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;}
+.ls1::before{background:var(--muted);}.ls2::before{background:var(--teal);}.ls3::before{background:var(--blue);}.ls4::before{background:var(--accent2);}.ls5::before{background:var(--accent);}
+.ladder-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.82rem;color:var(--white);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem;}
+.ladder-salary{font-family:'Bebas Neue',cursive;font-size:1.35rem;color:var(--accent2);}
+.ladder-years{font-family:'DM Mono',monospace;font-size:.63rem;color:var(--muted);margin-top:.18rem;}
+.promise-list{list-style:none;margin:1.3rem 0;}
+.promise-list li{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.95rem;color:var(--muted);line-height:1.6;}
+.promise-list li:last-child{border:none;}
+.promise-list li::before{content:'→';color:var(--accent);font-weight:700;flex-shrink:0;}
+.purpose-sign{margin-top:2.5rem;padding-top:1.75rem;border-top:1px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:600;color:var(--muted);}
+.purpose-sign strong{display:block;font-size:1.5rem;color:var(--white);margin-top:.35rem;}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;font-size:.8rem;color:var(--muted);}
+.footer-logo{font-family:'Bebas Neue',cursive;font-size:1.7rem;color:var(--white);margin-bottom:.4rem;letter-spacing:.05em;}
+.footer-logo span{color:var(--accent);}
+.footer-links{display:flex;justify-content:center;gap:1.75rem;margin:.9rem 0;flex-wrap:wrap;}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.8rem;transition:color .2s;cursor:pointer;}
+.footer-links a:hover{color:var(--accent);}
+.footer-disc{max-width:580px;margin:.65rem auto 0;line-height:1.7;font-size:.72rem;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* MEMBERS PAGE */
+.members-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:2rem;}
+.member-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;text-align:center;transition:border-color .2s,transform .2s;cursor:pointer;}
+.member-card:hover{border-color:var(--blue);transform:translateY(-2px);}
+.member-av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:1.3rem;color:#fff;margin:0 auto .75rem;}
+.member-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;color:var(--white);margin-bottom:.2rem;}
+.member-role{font-size:.78rem;color:var(--muted);margin-bottom:.6rem;}
+.member-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:.63rem;background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:.12rem .45rem;color:var(--text);}
+
+@media(max-width:960px){
+  .community-layout{grid-template-columns:1fr;}
+  .community-sidebar,.community-right{position:static;}
+}
+@media(max-width:768px){
+  nav{padding:0 1rem;}.nav-links{display:none;}
+  .about-inner{grid-template-columns:1fr;}.about-card{position:static;}
+  .hero-stats{gap:1.4rem;}.certs-grid{grid-template-columns:1fr;}
+  .section{padding:2.5rem 1rem;}.purpose-body{padding:2rem 1rem;}
+  .about-hero{padding:2.5rem 1rem 1.75rem;}.purpose-hero{padding:3.5rem 1rem 2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ AUTH MODAL ══════════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="auth-modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">Real<span>Job</span>Training</div>
+    <div class="modal-tagline">Free membership. Real careers.</div>
+    <div class="modal-title" id="modalTitle">Join Free</div>
+
+    <!-- Google -->
+    <button class="oauth-btn oauth-google" onclick="loginWith('Google')">
+      <svg class="oauth-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+
+    <!-- Apple -->
+    <button class="oauth-btn oauth-apple" onclick="loginWith('Apple')">
+      <svg class="oauth-icon" viewBox="0 0 24 24" fill="white"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.36.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+      Continue with Apple
+    </button>
+
+    <div class="auth-divider">or</div>
+
+    <input class="auth-input" type="email" placeholder="Email address" id="authEmail" oninput="checkAuthReady()"/>
+    <input class="auth-input" type="password" placeholder="Password" id="authPassword" oninput="checkAuthReady()" style="display:none;" />
+    <button class="auth-submit" id="authSubmitBtn" onclick="submitAuth()">Continue with Email</button>
+    <div class="auth-switch" id="authSwitch">
+      Already a member? <a onclick="toggleAuthMode()">Sign in</a>
+    </div>
+    <div class="auth-disclaimer">By joining, you agree to our Terms of Service and Privacy Policy. RealJobTraining is free — always.</div>
+  </div>
+</div>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Real<span>Job</span>Training</div>
+  <ul class="nav-links" id="mainNavLinks">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('courses')" id="nav-courses">Courses</a></li>
+    <li><a onclick="showPage('community')" id="nav-community">Community</a></li>
+    <li><a onclick="showPage('purpose')" id="nav-purpose">Our Purpose</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About the Founder</a></li>
+  </ul>
+  <div class="nav-right" id="navRight">
+    <button class="nav-signin-btn" onclick="openModal('signin')">Sign In</button>
+    <button class="nav-join-btn" onclick="openModal('join')">Join Free</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════ HOME ══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div class="hero-badge"><span class="badge-dot"></span>Free membership — No degree. No bootcamp. Real results.</div>
+      <h1>Get Paid<br/><em>What You're</em><br/>Worth.</h1>
+      <p class="hero-sub">Free courses built by someone who <strong>climbed the ladder the hard way</strong> — from analyst to C-suite cybersecurity executive. Built to get you to <strong>$200k–$400k</strong> without a CS degree or a $15,000 bootcamp.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openModal('join')">Join Free — It's 100% Free →</button>
+        <button class="btn-secondary" onclick="showPage('purpose')">Why We Built This</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">100<span>%</span></div><div class="stat-label">Free — Always</div></div>
+        <div><div class="stat-num">$400<span>k</span></div><div class="stat-label">Achievable Salary</div></div>
+        <div><div class="stat-num">10<span>+</span></div><div class="stat-label">Years IC/DoD XP</div></div>
+        <div><div class="stat-num">0<span>$</span></div><div class="stat-label">To Start</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="section">
+    <div class="section-label">// Career Paths</div>
+    <div class="section-title">Choose Your Lane</div>
+    <p class="section-desc">Structured roadmaps — not just video lists. Pick where you want to go and follow the map.</p>
+    <div class="paths-grid">
+      <div class="path-card" onclick="showPage('courses')"><div class="path-icon">🛡️</div><div class="path-title">Cybersecurity Analyst</div><div class="path-desc">SOC, incident response, threat hunting. The highest-demand entry point in tech right now.</div><div class="path-meta"><span>8 courses</span><span class="path-salary">$80k → $180k</span></div></div>
+      <div class="path-card" onclick="showPage('courses')"><div class="path-icon">☁️</div><div class="path-title">Cloud Engineer</div><div class="path-desc">AWS, Azure, GCP. The backbone of every modern enterprise. Certs that actually pay.</div><div class="path-meta"><span>6 courses</span><span class="path-salary">$90k → $210k</span></div></div>
+      <div class="path-card" onclick="showPage('courses')"><div class="path-icon">🔐</div><div class="path-title">Security Engineer</div><div class="path-desc">Architecture, zero trust, GRC. Move from practitioner to engineer — that's where the money is.</div><div class="path-meta"><span>5 courses</span><span class="path-salary">$130k → $280k</span></div></div>
+      <div class="path-card" onclick="showPage('courses')"><div class="path-icon">📊</div><div class="path-title">Career Accelerator</div><div class="path-desc">Salary negotiation, clearances, promotions, job changes. The playbook nobody else teaches.</div><div class="path-meta"><span>4 courses</span><span class="path-salary">$200k → $400k</span></div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div style="background:var(--bg2);padding:3.5rem 2rem;text-align:center;">
+    <div style="max-width:660px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;display:flex;">//&nbsp;The Mission</div>
+      <blockquote style="font-family:'Bebas Neue',cursive;font-size:clamp(1.5rem,4vw,2.5rem);color:var(--white);line-height:1.15;margin:1rem 0;">"I pieced it together alone. You don't have to."</blockquote>
+      <p style="color:var(--muted);font-size:.93rem;line-height:1.7;">This platform exists because the path to a six-figure tech career is real — but nobody shows you the map. Join the community. It's free.</p>
+      <button class="btn-primary" style="margin-top:1.4rem;" onclick="openModal('join')">Join the Community Free →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ COURSES ══════════════════════════════════════ -->
+<div class="page" id="page-courses">
+  <div class="section">
+    <div class="section-label">// All Courses — Free</div>
+    <div class="section-title">The Full Library</div>
+    <p class="section-desc">Every course is free. Always. Real skills built from real IC and federal experience.</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCourses('all',this)">All</button>
+      <button class="filter-btn" onclick="filterCourses('cyber',this)">Cybersecurity</button>
+      <button class="filter-btn" onclick="filterCourses('cloud',this)">Cloud</button>
+      <button class="filter-btn" onclick="filterCourses('career',this)">Career Growth</button>
+      <button class="filter-btn" onclick="filterCourses('linux',this)">Linux / Networking</button>
+    </div>
+    <div class="course-grid" id="courseGrid">
+
+      <div class="course-card" data-cat="cyber">
+        <div class="course-thumb thumb-cyber"><div class="course-badge-free">FREE</div>🛡️</div>
+        <div class="course-body">
+          <div class="course-tag">Cybersecurity</div>
+          <div class="course-title">Cybersecurity 101: Breaking Into the Field</div>
+          <div class="course-desc">The landscape, the roles, the certifications, and the exact roadmap to land your first security job.</div>
+          <div class="course-meta"><div class="course-level"><div class="level-dots"><div class="dot on-beg"></div><div class="dot"></div><div class="dot"></div></div>Beginner</div><span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);">⏱ Coming Soon</span></div>
+        </div>
+        <div class="course-footer"><div class="course-free-tag">✦ Always Free</div><button class="launch-btn" onclick="launchCourse(this)">Launch Course →</button></div>
+      </div>
+
+      <div class="course-card" data-cat="cyber">
+        <div class="course-thumb thumb-cyber"><div class="course-badge-free">FREE</div>🔍</div>
+        <div class="course-body">
+          <div class="course-tag">Cybersecurity</div>
+          <div class="course-title">Splunk for Security Analysts</div>
+          <div class="course-desc">Build real dashboards, write detection queries, and think like a threat hunter using Splunk SIEM.</div>
+          <div class="course-meta"><div class="course-level"><div class="level-dots"><div class="dot on-beg"></div><div class="dot on-int"></div><div class="dot"></div></div>Intermediate</div><span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);">⏱ Coming Soon</span></div>
+        </div>
+        <div class="course-footer"><div class="course-free-tag">✦ Always Free</div><button class="launch-btn" onclick="launchCourse(this)">Launch Course →</button></div>
+      </div>
+
+      <div class="course-card" data-cat="cyber">
+        <div class="course-thumb thumb-cyber"><div class="course-badge-free">FREE</div>📋</div>
+        <div class="course-body">
+          <div class="course-tag">Cybersecurity · GRC</div>
+          <div class="course-title">RMF & ATO: Your First Authorization Package</div>
+          <div class="course-desc">Navigate the DoD Risk Management Framework step by step. SSPs, POA&Ms, eMASS — all of it.</div>
+          <div class="course-meta"><div class="course-level"><div class="level-dots"><div class="dot on-beg"></div><div class="dot on-int"></div><div class="dot"></div></div>Intermediate</div><span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);">⏱ Coming Soon</span></div>
+        </div>
+        <div class="course-footer"><div class="course-free-tag">✦ Always Free</div><button class="launch-btn" onclick="launchCourse(this)">Launch Course →</button></div>
+      </div>
+
+      <div class="course-card" data-cat="cloud">
+        <div class="course-thumb thumb-cloud"><div class="course-badge-free">FREE</div>☁️</div>
+        <div class="course-body">
+          <div class="course-tag">Cloud · Security</div>
+          <div class="course-title">Zero Trust Architecture: Design to Deploy</div>
+          <div class="course-desc">Palo Alto, Zscaler, Microsoft Defender — build a real zero trust environment from scratch.</div>
+          <div class="course-meta"><div class="course-level"><div class="level-dots"><div class="dot on-beg"></div><div class="dot on-int"></div><div class="dot on-adv"></div></div>Advanced</div><span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);">⏱ Coming Soon</span></div>
+        </div>
+        <div class="course-footer"><div class="course-free-tag">✦ Always Free</div><button class="launch-btn" onclick="launchCourse(this)">Launch Course →</button></div>
+      </div>
+
+      <div class="course-card" data-cat="linux">
+        <div class="course-thumb thumb-linux"><div class="course-badge-free">FREE</div>🐧</div>
+        <div class="course-body">
+          <div class="course-tag">Linux · Networking</div>
+          <div class="course-title">Linux Fundamentals for Security Pros</div>
+          <div class="course-desc">Command line, file systems, permissions, and scripting. The foundation every security role requires.</div>
+          <div class="course-meta"><div class="course-level"><div class="level-dots"><div class="dot on-beg"></div><div class="dot"></div><div class="dot"></div></div>Beginner</div><span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);">⏱ Coming Soon</span></div>
+        </div>
+        <div class="course-footer"><div class="course-free-tag">✦ Always Free</div><button class="launch-btn" onclick="launchCourse(this)">Launch Course →</button></div>
+      </div>
+
+      <div class="course-card" data-cat="career">
+        <div class="course-thumb thumb-career"><div class="course-badge-free">FREE</div>💰</div>
+        <div class="course-body">
+          <div class="course-tag">Career Growth</div>
+          <div class="course-title">Salary Negotiation & Promotion Playbook</div>
+          <div class="course-desc">The exact tactics to negotiate $20k–$60k raises, navigate job changes, and position for Director+ roles.</div>
+          <div class="course-meta"><div class="course-level"><div class="level-dots"><div class="dot on-beg"></div><div class="dot on-int"></div><div class="dot"></div></div>All Levels</div><span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);">⏱ Coming Soon</span></div>
+        </div>
+        <div class="course-footer"><div class="course-free-tag">✦ Always Free</div><button class="launch-btn" onclick="launchCourse(this)">Launch Course →</button></div>
+      </div>
+
+      <div class="course-card" data-cat="career">
+        <div class="course-thumb thumb-career"><div class="course-badge-free">FREE</div>🎯</div>
+        <div class="course-body">
+          <div class="course-tag">Career Growth</div>
+          <div class="course-title">How to Get a Security Clearance</div>
+          <div class="course-desc">What contractors and agencies look for, how the process works, and how to maximize your chances.</div>
+          <div class="course-meta"><div class="course-level"><div class="level-dots"><div class="dot on-beg"></div><div class="dot"></div><div class="dot"></div></div>Beginner</div><span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);">⏱ Coming Soon</span></div>
+        </div>
+        <div class="course-footer"><div class="course-free-tag">✦ Always Free</div><button class="launch-btn" onclick="launchCourse(this)">Launch Course →</button></div>
+      </div>
+
+      <div class="course-card" data-cat="cyber">
+        <div class="course-thumb thumb-net"><div class="course-badge-free">FREE</div>🔬</div>
+        <div class="course-body">
+          <div class="course-tag">Cybersecurity</div>
+          <div class="course-title">Vulnerability Management with Tenable & ACAS</div>
+          <div class="course-desc">End-to-end vuln management: scanning, STIG compliance, reporting, and risk prioritization at scale.</div>
+          <div class="course-meta"><div class="course-level"><div class="level-dots"><div class="dot on-beg"></div><div class="dot on-int"></div><div class="dot"></div></div>Intermediate</div><span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);">⏱ Coming Soon</span></div>
+        </div>
+        <div class="course-footer"><div class="course-free-tag">✦ Always Free</div><button class="launch-btn" onclick="launchCourse(this)">Launch Course →</button></div>
+      </div>
+
+    </div>
+    <div style="margin-top:2.5rem;padding:1.75rem;background:var(--bg2);border:1px dashed var(--border);border-radius:var(--r);text-align:center;">
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">📁</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.35rem;">Library Expanding</div>
+      <p style="font-size:.83rem;color:var(--muted);">More courses added regularly. Upload your .json files to auto-populate this grid.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ COMMUNITY ══════════════════════════════════════ -->
+<div class="page" id="page-community">
+  <div class="community-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="community-sidebar">
+      <div class="sidebar-card" id="sidebarProfileCard">
+        <!-- populated by JS -->
+      </div>
+      <div class="sidebar-menu">
+        <div class="sidebar-menu-item active-topic" onclick="filterTopic('all',this)"><span class="mi-icon">🏠</span> All Posts</div>
+        <div class="sidebar-menu-item" onclick="filterTopic('career',this)"><span class="mi-icon">📊</span> Career Talk</div>
+        <div class="sidebar-menu-item" onclick="filterTopic('cyber',this)"><span class="mi-icon">🛡️</span> Cybersecurity</div>
+        <div class="sidebar-menu-item" onclick="filterTopic('cloud',this)"><span class="mi-icon">☁️</span> Cloud & Infra</div>
+        <div class="sidebar-menu-item" onclick="filterTopic('wins',this)"><span class="mi-icon">🏆</span> Wins & Milestones</div>
+        <div class="sidebar-menu-item" onclick="filterTopic('certs',this)"><span class="mi-icon">📜</span> Certifications</div>
+        <div class="sidebar-menu-item" onclick="filterTopic('salary',this)"><span class="mi-icon">💰</span> Salary Talk</div>
+      </div>
+    </div>
+
+    <!-- MAIN FEED -->
+    <div>
+      <!-- Composer or Gate -->
+      <div id="communityComposer"></div>
+      <!-- Feed -->
+      <div class="feed" id="postFeed" style="margin-top:1rem;"></div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="community-right">
+      <div class="trending-card">
+        <div class="trending-title">🔥 Trending Topics</div>
+        <div class="trending-item"><div class="trending-tag">#ClearanceJobs</div><div class="trending-text">How to land your first TS clearance role</div><div class="trending-meta">142 posts this week</div></div>
+        <div class="trending-item"><div class="trending-tag">#SalaryNegotiation</div><div class="trending-text">Real numbers from real offers</div><div class="trending-meta">98 posts this week</div></div>
+        <div class="trending-item"><div class="trending-tag">#CASPplus</div><div class="trending-text">Study tips and exam strategy</div><div class="trending-meta">76 posts this week</div></div>
+        <div class="trending-item"><div class="trending-tag">#SplunkSOC</div><div class="trending-text">Detection engineering basics</div><div class="trending-meta">54 posts this week</div></div>
+        <div class="trending-item"><div class="trending-tag">#ZeroTrust</div><div class="trending-text">Palo Alto vs Zscaler debate</div><div class="trending-meta">41 posts this week</div></div>
+      </div>
+      <div class="trending-card" style="margin-top:1rem;">
+        <div class="trending-title">👥 New Members</div>
+        <div id="newMembersWidget"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ PURPOSE ══════════════════════════════════════ -->
+<div class="page" id="page-purpose">
+  <div class="purpose-hero">
+    <div class="purpose-inner">
+      <div class="section-label">// Our Purpose</div>
+      <h1>The Hard Way<br/><span>Built This.</span></h1>
+      <p style="font-size:1rem;color:var(--muted);line-height:1.75;max-width:560px;">No Computer Science degree. No $15,000 bootcamp. No mentor handing me a roadmap. Just late nights, self-study, and a refusal to give up.</p>
+    </div>
+  </div>
+  <div class="purpose-body">
+    <h2>Where This Started</h2>
+    <p>I didn't start in tech with a clear path. I didn't come out of a top university with a CS degree, and I didn't have $15,000 to drop on a bootcamp that might — or might not — change my life. <strong>I figured it out piece by piece.</strong> YouTube videos. Free documentation. Certifications I studied for on my own time. Trial and error. A lot of error.</p>
+    <p>What I had was determination. Over ten years, that determination took me from entry-level analyst roles to senior executive positions in the intelligence community — protecting critical government infrastructure and advising on some of the most sophisticated cybersecurity challenges in the world.</p>
+    <div class="highlight-block"><p>"The path was real. The money was real. But nobody showed me the map — and that cost me years."</p></div>
+    <h2>What It Costs to Figure It Out Alone</h2>
+    <p>When you're self-taught with no direction, you waste time. You study the wrong things first. You take certifications in the wrong order. You undersell yourself because you don't know what you're worth. <strong>I made every one of these mistakes.</strong></p>
+    <p>I watched people with fewer skills get promoted faster because they knew how to navigate the system. I spent years reaching salary numbers that should have taken half the time — not because I wasn't capable, but because nobody told me how the game worked.</p>
+    <h2>The Salary Reality</h2>
+    <div class="salary-ladder">
+      <div class="ladder-step ls1"><div class="ladder-title">Entry</div><div class="ladder-salary">$55–75k</div><div class="ladder-years">Year 0–2</div></div>
+      <div class="ladder-step ls2"><div class="ladder-title">Mid</div><div class="ladder-salary">$90–120k</div><div class="ladder-years">Year 2–4</div></div>
+      <div class="ladder-step ls3"><div class="ladder-title">Senior</div><div class="ladder-salary">$140–180k</div><div class="ladder-years">Year 4–7</div></div>
+      <div class="ladder-step ls4"><div class="ladder-title">Lead</div><div class="ladder-salary">$190–250k</div><div class="ladder-years">Year 6–10</div></div>
+      <div class="ladder-step ls5"><div class="ladder-title">Executive</div><div class="ladder-salary">$300–400k+</div><div class="ladder-years">Year 10+</div></div>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);">* Ranges vary by role, location, clearance, and sector. Federal/contractor roles with clearances often exceed these.</p>
+    <h2>Why I Built RealJobTraining</h2>
+    <p>Because if I had a platform like this when I started, I would have gotten to six figures <strong>years earlier</strong>. I built this for the person who is hungry but has no direction.</p>
+    <ul class="promise-list">
+      <li>Free resources — always. <strong>Money is never the barrier</strong> between you and a high-paying tech career.</li>
+      <li>The actual roadmap — certifications in the right order, skills for the right roles, and positioning for promotions.</li>
+      <li>Teach you <strong>the career game</strong> — salary negotiation, clearances, contracting vs. federal, moving into leadership.</li>
+    </ul>
+    <h2>This Will Be Hard. Do It Anyway.</h2>
+    <p>A $200k–$400k tech career is <strong>absolutely achievable without a CS degree</strong>, but it requires real work and consistency. The people who make it aren't the smartest — they're the ones who didn't quit. This platform gives you the direction. The rest is on you.</p>
+    <div class="highlight-block" style="border-color:var(--teal);"><p>"It was hard for me, and I pieced it together with no direction. This platform is made to make it easier. Free resources. Not just to get started, but to become a powerhouse."</p></div>
+    <div class="purpose-sign">— The Founder<strong>Reginald L. Bullock II</strong><span style="font-size:.82rem;color:var(--muted);font-weight:400;display:block;margin-top:.15rem;">Cybersecurity Executive · TS/SCI CI Poly · Nobel Peace Prize Laureate — UN WFP 2020</span></div>
+    <div style="margin-top:2.2rem;display:flex;gap:.9rem;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="openModal('join')">Join Free →</button>
+      <button class="btn-secondary" onclick="showPage('about')">Meet the Founder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ ABOUT ══════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="section-label">// About the Founder</div>
+    <div style="max-width:1100px;margin:.7rem auto 0;"><div class="section-title">Reginald L. Bullock II</div></div>
+  </div>
+  <div class="section" style="padding-top:2rem;">
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="award-box">
+          <div class="award-icon">🏅</div>
+          <div>
+            <div class="award-title">2020 Nobel Peace Prize Laureate — UN WFP</div>
+            <div class="award-desc">Recognized through the United Nations World Food Programme for efforts to combat hunger and better conditions for peace in conflict zones. As Cybersecurity Engineer, directly protected the data integrity and location security of vulnerable populations — enabling the safe delivery of humanitarian aid worldwide.</div>
+          </div>
+        </div>
+        <p>Reginald L. Bullock II is a senior cybersecurity executive with <strong>10+ years of federal and intelligence community experience</strong>, currently leading quantum-safe security strategy and PQC readiness for critical government infrastructure at DARPA.</p>
+        <p>His career spans DARPA, the FBI, the NGA, the US Marine Corps Cyber Operations Group, DHS Counter Terrorism, and the United Nations — a track record that is genuinely rare in the industry. He holds an <strong>active Top Secret/SCI clearance with CI and Full Scope polygraphs</strong>.</p>
+        <p>His degrees are in <strong>Finance and Business Administration</strong> — proof that the tech ceiling has nothing to do with your major. Everything he knows about cybersecurity is self-taught.</p>
+        <h2 style="font-family:'Bebas Neue',cursive;font-size:1.7rem;color:var(--white);margin:2.2rem 0 .9rem;letter-spacing:.04em;">Certifications</h2>
+        <div class="certs-grid">
+          <div class="cert-chip">CASP+<em>DoD 8570 IAT Level III</em></div>
+          <div class="cert-chip">CEH<em>Certified Ethical Hacker · DoD 8570 CSSP</em></div>
+          <div class="cert-chip">PMP<em>Project Management Professional</em></div>
+          <div class="cert-chip">ITIL v3<em>IT Infrastructure Library Foundation</em></div>
+        </div>
+        <h2 style="font-family:'Bebas Neue',cursive;font-size:1.7rem;color:var(--white);margin:2.2rem 0 .9rem;letter-spacing:.04em;">Career Timeline</h2>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-role">Senior ISSM</div><div class="tl-org">Chenega / DARPA — Arlington, DC</div><div class="tl-date">Apr 2025 – Present</div><div class="tl-desc">Quantum-safe readiness for 32 classified systems. DoD RMF, ATO lifecycle, enterprise vuln pipeline with Splunk, Tenable, and ACAS.</div></div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-role">ISSO</div><div class="tl-org">Booz Allen Hamilton / FBI — Washington, DC</div><div class="tl-date">Aug 2024 – Apr 2025</div><div class="tl-desc">Cryptographic standards enforcement, Nessus/SCAP scans, eMASS ATO packages, Splunk + Microsoft Sentinel across SIPRNet.</div></div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-role">Cyber Security Engineer</div><div class="tl-org">United Nations: World Food Programme — Remote</div><div class="tl-date">Dec 2019 – Jan 2024</div><div class="tl-desc">Global RMF (NIST 800-53, ISO 27001, GDPR). Detected critical Apache Tomcat RCE. Enforced Zero Trust at humanitarian scale across active conflict zones.</div></div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-role">Incident Responder</div><div class="tl-org">NGA · USMC Cyber Operations · DHS CTEU</div><div class="tl-date">2017 – 2019</div><div class="tl-desc">APT detection, ransomware containment, phishing forensics, and daily intel TTPs across critical national infrastructure.</div></div></div>
+          <div class="tl-item"><div class="tl-dot" style="border-color:var(--muted);"></div><div class="tl-content"><div class="tl-role">Earlier: Analyst</div><div class="tl-org">NOAA · USAID — Washington, DC</div><div class="tl-date">2013 – 2017</div><div class="tl-desc">Federal contractor analyst roles. Every step counted.</div></div></div>
+        </div>
+        <h2 style="font-family:'Bebas Neue',cursive;font-size:1.7rem;color:var(--white);margin:2.2rem 0 .9rem;letter-spacing:.04em;">Education</h2>
+        <div style="display:flex;flex-direction:column;gap:.65rem;margin-bottom:2rem;">
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1.1rem;"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--white);">Master of Business Administration</div><div style="font-size:.82rem;color:var(--accent);margin:.15rem 0;">Bowie State University — Bowie, MD · Dec 2014</div></div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1.1rem;"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--white);">Bachelor of Science, Finance</div><div style="font-size:.82rem;color:var(--accent);margin:.15rem 0;">Bowie State University — Bowie, MD · Dec 2012</div></div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1.1rem;"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--white);">Washington Internship for Native American Students</div><div style="font-size:.82rem;color:var(--accent);margin:.15rem 0;">American University — Washington, DC · Aug 2013</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="about-card">
+          <div class="about-card-header">
+            <div class="about-avatar">RB</div>
+            <div class="about-name">Reginald L. Bullock II</div>
+            <div class="about-title-role">Cybersecurity Executive · Founder</div>
+            <div class="clearance-badge">🔐 TS/SCI · CI Poly</div>
+          </div>
+          <div class="about-card-body">
+            <div class="about-fact"><span class="fact-key">Current</span><span class="fact-val">Sr. ISSM @ DARPA</span></div>
+            <div class="about-fact"><span class="fact-key">Experience</span><span class="fact-val">10+ Yrs Federal/IC</span></div>
+            <div class="about-fact"><span class="fact-key">Clearance</span><span class="fact-val">TS/SCI + CI Poly</span></div>
+            <div class="about-fact"><span class="fact-key">Degrees</span><span class="fact-val">MBA · BS Finance</span></div>
+            <div class="about-fact"><span class="fact-key">CS Degree?</span><span class="fact-val" style="color:var(--accent);">None. Self-taught.</span></div>
+            <div class="about-fact"><span class="fact-key">Nobel Laureate</span><span class="fact-val">UN WFP 2020</span></div>
+            <div class="about-fact"><span class="fact-key">Agencies</span><span class="fact-val">DARPA·FBI·NGA·USMC·DHS·UN</span></div>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:1rem;" onclick="openModal('join')">Join the Community Free →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Real<span>Job</span>Training</div>
+  <p style="margin-bottom:.65rem;">Built by someone who did it the hard way — so you don't have to.</p>
+  <div class="footer-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('courses')">Courses</a>
+    <a onclick="showPage('community')">Community</a>
+    <a onclick="showPage('purpose')">Our Purpose</a>
+    <a onclick="showPage('about')">About the Founder</a>
+  </div>
+  <div class="footer-disc">RealJobTraining is an independent educational platform. "RealJobTraining" is a descriptive trade name. Content reflects instructor experience. Salary figures are illustrative industry ranges, not guarantees. © 2025 RealJobTraining. All rights reserved.</div>
+</footer>
+
+<script>
+// ════════════ STATE ════════════
+const APP = {
+  user: null,
+  authMode: 'join',
+  posts: [],
+  currentTopic: 'all'
+};
+
+// Demo users for community feed
+const DEMO_USERS = [
+  { name:'Marcus T.', role:'SOC Analyst · Year 2', initials:'MT', color:'linear-gradient(135deg,#1a4a8a,#0d7a6b)', topic:'career' },
+  { name:'Priya S.', role:'Cloud Engineer · Studying CASP+', initials:'PS', color:'linear-gradient(135deg,#6b1a8a,#8a1a4a)', topic:'certs' },
+  { name:'DeShawn W.', role:'Entry Level → Breaking In', initials:'DW', color:'linear-gradient(135deg,#0d5a0d,#1a6b3a)', topic:'cyber' },
+  { name:'Aaliyah R.', role:'GRC Analyst · DoD Contractor', initials:'AR', color:'linear-gradient(135deg,#8a4a00,#6b3a1a)', topic:'salary' },
+  { name:'Jordan K.', role:'Systems Admin → Transitioning', initials:'JK', color:'linear-gradient(135deg,#004a6b,#1a3a6b)', topic:'wins' },
+];
+
+const DEMO_POSTS = [
+  {
+    id:1, user:DEMO_USERS[2], topic:'wins', time:'2h ago',
+    body:`Just got my first interview for a Tier 1 SOC role and I haven't even finished my Security+ yet. 
+
+The resume tips in the Career Accelerator path are no joke. I reworded my experience like the course said and went from zero callbacks to 2 interviews in a week. 
+
+Stay the course people. 🙏`,
+    likes:34, liked:false, comments:[
+      {user:DEMO_USERS[0], text:'This is exactly what I needed to hear. Keep going!', time:'1h ago'},
+      {user:DEMO_USERS[3], text:'Which resume tip made the biggest difference for you?', time:'45m ago'},
+    ]
+  },
+  {
+    id:2, user:DEMO_USERS[3], topic:'salary', time:'5h ago',
+    body:`Real numbers from a real offer I just got — DoD contractor ISSO role, no prior cleared experience but I have my Security+ and CASP+:
+
+Starting salary: $112,000
+Clearance sponsorship included (TS/SCI)
+Remote eligible after 90 days
+
+A year ago I was making $58k as a sysadmin. This stuff works. Do the certifications. Do the RMF course. Learn eMASS. That combo specifically is what got me this offer.`,
+    likes:87, liked:false, comments:[
+      {user:DEMO_USERS[1], text:'What agency was this through? Federal direct or contractor?', time:'4h ago'},
+      {user:DEMO_USERS[4], text:'Pinning this. CASP+ going on the study list NOW.', time:'3h ago'},
+      {user:DEMO_USERS[2], text:'The eMASS tip is underrated. Nobody talks about it.', time:'2h ago'},
+    ]
+  },
+  {
+    id:3, user:DEMO_USERS[0], topic:'cyber', time:'1d ago',
+    body:`Question for the community — is it better to go Security+ → CySA+ → CASP+ or go straight to CEH after Security+?
+
+I'm targeting a DoD environment and want IAT Level III eventually. Would love to hear from people who've actually done this.`,
+    likes:22, liked:false, comments:[
+      {user:DEMO_USERS[3], text:'Go Security+ → CASP+ directly if you want IAT Level III fastest. CySA+ is great but it\'s not required for the IAT path. CEH is CSSP, different category.', time:'22h ago'},
+      {user:DEMO_USERS[1], text:'Agreed. CASP+ is the move. CEH is good for the CSSP category later.', time:'20h ago'},
+    ]
+  },
+  {
+    id:4, user:DEMO_USERS[1], topic:'certs', time:'2d ago',
+    body:`CASP+ passed on my second attempt ✅
+
+What changed: I stopped trying to memorize and started doing scenario-based practice questions. The exam is all about applying knowledge, not recalling definitions.
+
+Resources that actually helped:
+• Professor Messer (free on YouTube)
+• Mike Chapple's practice tests
+• The RMF course here — seriously helped with the governance sections
+
+Happy to answer questions for anyone studying.`,
+    likes:61, liked:false, comments:[
+      {user:DEMO_USERS[0], text:'Congrats!! This is huge. How long did you study for attempt 2?', time:'1d ago'},
+    ]
+  },
+];
+
+// ════════════ AUTH ════════════
+function openModal(mode){
+  APP.authMode = mode;
+  document.getElementById('modalTitle').textContent = mode==='join' ? 'Join Free' : 'Welcome Back';
+  document.getElementById('authSwitch').innerHTML = mode==='join'
+    ? 'Already a member? <a onclick="toggleAuthMode()">Sign in</a>'
+    : 'New here? <a onclick="toggleAuthMode()">Join free</a>';
+  document.getElementById('authPassword').style.display = mode==='signin' ? 'block' : 'none';
+  document.getElementById('authSubmitBtn').textContent = mode==='join' ? 'Continue with Email' : 'Sign In';
+  document.getElementById('authModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('authModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function toggleAuthMode(){
+  openModal(APP.authMode==='join'?'signin':'join');
+}
+document.getElementById('authModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function checkAuthReady(){
+  const email=document.getElementById('authEmail').value.trim();
+  const btn=document.getElementById('authSubmitBtn');
+  btn.classList.toggle('ready', email.includes('@'));
+}
+
+function loginWith(provider){
+  const fakeName = provider==='Google' ? 'Alex Johnson' : 'Sam Rivera';
+  const fakeInitials = provider==='Google' ? 'AJ' : 'SR';
+  completeLogin({name:fakeName, initials:fakeInitials, provider, role:'New Member · Getting Started', posts:0, joined:'May 2025'});
+}
+function submitAuth(){
+  const email=document.getElementById('authEmail').value.trim();
+  if(!email.includes('@')) return;
+  const name=email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  const initials=name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+  completeLogin({name, initials, provider:'Email', role:'New Member · Getting Started', posts:0, joined:'May 2025'});
+}
+function completeLogin(user){
+  APP.user = user;
+  closeModal();
+  renderNav();
+  renderCommunity();
+}
+function logout(){
+  APP.user=null;
+  renderNav();
+  renderCommunity();
+  showPage('home');
+}
+
+// ════════════ NAV ════════════
+function renderNav(){
+  const el=document.getElementById('navRight');
+  if(APP.user){
+    el.innerHTML=`
+      <span class="nav-user-name">${APP.user.name.split(' ')[0]}</span>
+      <div class="nav-avatar" title="Profile" onclick="showPage('community')">${APP.user.initials}</div>
+      <button class="nav-signin-btn" onclick="logout()">Sign Out</button>`;
+  } else {
+    el.innerHTML=`
+      <button class="nav-signin-btn" onclick="openModal('signin')">Sign In</button>
+      <button class="nav-join-btn" onclick="openModal('join')">Join Free</button>`;
+  }
+}
+
+// ════════════ PAGE NAV ════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const el=document.getElementById('nav-'+id);
+  if(el) el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='community') renderCommunity();
+}
+
+// ════════════ COURSES ════════════
+function filterCourses(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#courseGrid .course-card').forEach(card=>{
+    card.style.display=(cat==='all'||card.dataset.cat===cat)?'':'none';
+  });
+}
+function launchCourse(btn){
+  if(!APP.user){ openModal('join'); return; }
+  btn.textContent='Coming Soon!';
+  btn.style.background='var(--teal)';
+  setTimeout(()=>{btn.textContent='Launch Course →';btn.style.background='';},2200);
+}
+
+// ════════════ COMMUNITY ════════════
+function renderCommunity(){
+  renderSidebarProfile();
+  renderComposer();
+  renderFeed();
+  renderNewMembers();
+}
+
+function renderSidebarProfile(){
+  const el=document.getElementById('sidebarProfileCard');
+  if(APP.user){
+    el.innerHTML=`
+      <div class="sidebar-banner"></div>
+      <div class="sidebar-profile-area">
+        <div class="sidebar-avatar">${APP.user.initials}</div>
+        <div class="sidebar-name">${APP.user.name}</div>
+        <div class="sidebar-role">${APP.user.role}</div>
+        <div class="sidebar-stats">
+          <div><div class="sidebar-stat-n">${APP.posts||0}</div><div class="sidebar-stat-l">Posts</div></div>
+          <div><div class="sidebar-stat-n">${APP.user.joined||'Now'}</div><div class="sidebar-stat-l">Joined</div></div>
+        </div>
+      </div>`;
+  } else {
+    el.innerHTML=`<div style="padding:1.25rem;text-align:center;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;color:var(--white);margin-bottom:.4rem;">Join the Community</div>
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:.9rem;">Free membership. Post, comment, and connect with others on the same path.</p>
+      <button class="btn-primary" style="width:100%;font-size:.85rem;padding:.55rem;" onclick="openModal('join')">Join Free →</button>
+    </div>`;
+  }
+}
+
+function renderComposer(){
+  const el=document.getElementById('communityComposer');
+  if(!APP.user){
+    el.innerHTML=`<div class="login-gate">
+      <h3>Join the Discussion</h3>
+      <p>Create your free account to post, comment, and connect with others on the same path.</p>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="openModal('join')">Join Free →</button>
+        <button class="btn-secondary" onclick="openModal('signin')">Sign In</button>
+      </div>
+    </div>`;
+    return;
+  }
+  el.innerHTML=`
+    <div class="composer">
+      <div class="composer-top">
+        <div class="composer-avatar">${APP.user.initials}</div>
+        <div style="flex:1;">
+          <textarea class="composer-input" id="composerText" placeholder="Share something with the community..." rows="1"
+            oninput="expandComposer(this)"
+            style="width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:.65rem 1.1rem;color:var(--muted);font-family:'Barlow',sans-serif;font-size:.9rem;outline:none;resize:none;transition:border-color .2s,color .2s;min-height:44px;overflow:hidden;"></textarea>
+        </div>
+      </div>
+      <div class="composer-actions" id="composerActions" style="display:none;">
+        <select id="postTopic" style="background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--muted);font-family:'Barlow',sans-serif;font-size:.82rem;padding:.3rem .6rem;outline:none;">
+          <option value="career">📊 Career Talk</option>
+          <option value="cyber">🛡️ Cybersecurity</option>
+          <option value="cloud">☁️ Cloud & Infra</option>
+          <option value="wins">🏆 Wins</option>
+          <option value="certs">📜 Certifications</option>
+          <option value="salary">💰 Salary Talk</option>
+        </select>
+        <button class="composer-submit ready" onclick="submitPost()">Post</button>
+      </div>
+    </div>`;
+}
+
+function expandComposer(el){
+  el.style.height='auto';
+  el.style.height=el.scrollHeight+'px';
+  el.style.borderRadius='8px';
+  el.style.color='var(--text)';
+  document.getElementById('composerActions').style.display='flex';
+  document.getElementById('composerActions').style.justifyContent='space-between';
+  document.getElementById('composerActions').style.alignItems='center';
+}
+
+function submitPost(){
+  const text=document.getElementById('composerText').value.trim();
+  const topic=document.getElementById('postTopic').value;
+  if(!text) return;
+  const newPost={
+    id:Date.now(), user:{name:APP.user.name,initials:APP.user.initials,color:'linear-gradient(135deg,var(--accent),var(--accent2))',role:APP.user.role},
+    topic, time:'Just now', body:text, likes:0, liked:false, comments:[]
+  };
+  APP.posts=APP.posts||[];
+  APP.posts.unshift(newPost);
+  APP.user.posts=(APP.user.posts||0)+1;
+  renderComposer();
+  renderFeed();
+  renderSidebarProfile();
+}
+
+function renderFeed(){
+  const el=document.getElementById('postFeed');
+  const allPosts=[...(APP.posts||[]), ...DEMO_POSTS];
+  const filtered=APP.currentTopic==='all'?allPosts:allPosts.filter(p=>p.topic===APP.currentTopic);
+  el.innerHTML=filtered.map(post=>renderPost(post)).join('');
+}
+
+function renderPost(post){
+  const topicLabels={career:'Career Talk',cyber:'Cybersecurity',cloud:'Cloud & Infra',wins:'Wins 🏆',certs:'Certifications',salary:'Salary Talk'};
+  const commentsHtml=post.comments.map(c=>`
+    <div class="comment">
+      <div class="comment-avatar" style="background:${c.user.color}">${c.user.initials}</div>
+      <div class="comment-bubble">
+        <div class="comment-author">${c.user.name}</div>
+        <div class="comment-text">${c.text}</div>
+        <div class="comment-time">${c.time}</div>
+      </div>
+    </div>`).join('');
+
+  return `<div class="post-card" id="post-${post.id}">
+    <div class="post-header">
+      <div class="post-avatar" style="background:${post.user.color}">${post.user.initials}</div>
+      <div class="post-meta">
+        <span class="post-author">${post.user.name}</span>
+        <span class="post-topic-badge">${topicLabels[post.topic]||post.topic}</span>
+        <div class="post-role">${post.user.role}</div>
+      </div>
+      <div class="post-time">${post.time}</div>
+    </div>
+    <div class="post-body">${escapeHtml(post.body)}</div>
+    <div class="post-footer">
+      <button class="post-action ${post.liked?'liked':''}" onclick="toggleLike(${post.id},this)">
+        <span class="like-icon">${post.liked?'❤️':'🤍'}</span> ${post.likes}
+      </button>
+      <div class="pa-sep"></div>
+      <button class="post-action" onclick="toggleComments(${post.id})">💬 ${post.comments.length} Comment${post.comments.length!==1?'s':''}</button>
+      <div class="pa-sep"></div>
+      <button class="post-action" onclick="sharePost()">↗ Share</button>
+    </div>
+    <div class="comments-section" id="comments-${post.id}">
+      ${commentsHtml}
+      ${APP.user?`<div class="comment-input-row">
+        <input class="comment-input" placeholder="Write a comment..." id="cinput-${post.id}" onkeydown="if(event.key==='Enter'){submitComment(${post.id});}" />
+        <button class="comment-send" onclick="submitComment(${post.id})">↑</button>
+      </div>`:`<div style="font-size:.8rem;color:var(--muted);text-align:center;padding:.5rem 0;"><a style="color:var(--accent);cursor:pointer;" onclick="openModal('join')">Join free to comment</a></div>`}
+    </div>
+  </div>`;
+}
+
+function escapeHtml(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toggleLike(postId, btn){
+  if(!APP.user){ openModal('join'); return; }
+  const allPosts=[...(APP.posts||[]),...DEMO_POSTS];
+  const post=allPosts.find(p=>p.id===postId);
+  if(!post) return;
+  post.liked=!post.liked;
+  post.likes+=post.liked?1:-1;
+  btn.className='post-action'+(post.liked?' liked':'');
+  btn.innerHTML=`<span class="like-icon">${post.liked?'❤️':'🤍'}</span> ${post.likes}`;
+}
+
+function toggleComments(postId){
+  const el=document.getElementById('comments-'+postId);
+  if(el) el.classList.toggle('open');
+}
+
+function submitComment(postId){
+  if(!APP.user){ openModal('join'); return; }
+  const input=document.getElementById('cinput-'+postId);
+  const text=input.value.trim();
+  if(!text) return;
+  const allPosts=[...(APP.posts||[]),...DEMO_POSTS];
+  const post=allPosts.find(p=>p.id===postId);
+  if(!post) return;
+  post.comments.push({user:{name:APP.user.name,initials:APP.user.initials,color:'linear-gradient(135deg,var(--accent),var(--accent2))'},text,time:'Just now'});
+  input.value='';
+  renderFeed();
+  const cs=document.getElementById('comments-'+postId);
+  if(cs) cs.classList.add('open');
+}
+
+function sharePost(){
+  const dummy=document.createElement('input');
+  document.body.appendChild(dummy);
+  dummy.value=window.location.href;
+  dummy.select();
+  document.execCommand('copy');
+  document.body.removeChild(dummy);
+  alert('Link copied to clipboard!');
+}
+
+function filterTopic(topic, el){
+  APP.currentTopic=topic;
+  document.querySelectorAll('.sidebar-menu-item').forEach(i=>i.classList.remove('active-topic'));
+  el.classList.add('active-topic');
+  renderFeed();
+}
+
+function renderNewMembers(){
+  const el=document.getElementById('newMembersWidget');
+  const members=[
+    {initials:'KJ',name:'Keisha J.',role:'Breaking In',color:'linear-gradient(135deg,#1a6b3a,#0d4a6b)'},
+    {initials:'TR',name:'Ty R.',role:'Security+ Studying',color:'linear-gradient(135deg,#6b1a8a,#3a1a6b)'},
+    {initials:'MO',name:'Miguel O.',role:'DoD Contractor',color:'linear-gradient(135deg,#8a4a00,#6b1a1a)'},
+    {initials:'SC',name:'Simone C.',role:'Cloud Cert Path',color:'linear-gradient(135deg,#004a6b,#0d3460)'},
+  ];
+  el.innerHTML=members.map(m=>`
+    <div style="display:flex;align-items:center;gap:.65rem;padding:.5rem 0;border-bottom:1px solid var(--border);">
+      <div style="width:32px;height:32px;border-radius:50%;background:${m.color};display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:.75rem;color:#fff;flex-shrink:0;">${m.initials}</div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.88rem;color:var(--white);">${m.name}</div><div style="font-size:.72rem;color:var(--muted);">${m.role}</div></div>
+    </div>`).join('')+'<div style="padding:.5rem 0;font-size:.72rem;color:var(--muted);">+ many more joining daily</div>';
+}
+
+// ════════════ SCROLL REVEAL ════════════
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.style.opacity='1';en.target.style.transform='translateY(0)';}});},{threshold:.08});
+document.querySelectorAll('.course-card,.path-card,.tl-item,.cert-chip,.ladder-step').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(14px)';
+  el.style.transition='opacity .4s ease, transform .4s ease';
+  obs.observe(el);
+});
+
+// ════════════ INIT ════════════
+renderNav();
+renderCommunity();
+</script>
+</body>
+</html>
